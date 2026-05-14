@@ -1,0 +1,318 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  /* Light mode - warm paper tones with emotional depth */
+  --background: oklch(0.97 0.01 45); /* warm off-white */
+  --foreground: oklch(0.25 0.02 30); /* deep charcoal */
+  --card: oklch(0.98 0.008 40);
+  --card-foreground: oklch(0.25 0.02 30);
+  --popover: oklch(0.98 0.008 40);
+  --popover-foreground: oklch(0.25 0.02 30);
+  --primary: oklch(0.35 0.03 25); /* dark brown */
+  --primary-foreground: oklch(0.97 0.01 45);
+  --secondary: oklch(0.92 0.02 40); /* paper tone */
+  --secondary-foreground: oklch(0.25 0.02 30);
+  --muted: oklch(0.88 0.015 35);
+  --muted-foreground: oklch(0.5 0.02 30);
+  --accent: oklch(0.65 0.1 20); /* dusty rose */
+  --accent-foreground: oklch(0.97 0.01 45);
+  --destructive: oklch(0.577 0.245 27.325);
+  --destructive-foreground: oklch(0.985 0.008 40);
+  --border: oklch(0.85 0.015 35);
+  --input: oklch(0.85 0.015 35);
+  --ring: oklch(0.65 0.1 20);
+  --chart-1: oklch(0.646 0.222 41.116);
+  --chart-2: oklch(0.6 0.118 184.704);
+  --chart-3: oklch(0.398 0.07 227.392);
+  --chart-4: oklch(0.828 0.189 84.429);
+  --chart-5: oklch(0.769 0.188 70.08);
+  --radius: 0.5rem;
+  --sidebar: oklch(0.985 0 0);
+  --sidebar-foreground: oklch(0.145 0 0);
+  --sidebar-primary: oklch(0.205 0 0);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.97 0 0);
+  --sidebar-accent-foreground: oklch(0.205 0 0);
+  --sidebar-border: oklch(0.922 0 0);
+  --sidebar-ring: oklch(0.708 0 0);
+}
+
+.dark {
+  /* Dark mode - intimate night reading vibes */
+  --background: oklch(0.18 0.01 30); /* deep charcoal */
+  --foreground: oklch(0.92 0.015 40); /* warm off-white */
+  --card: oklch(0.2 0.01 30);
+  --card-foreground: oklch(0.92 0.015 40);
+  --popover: oklch(0.2 0.01 30);
+  --popover-foreground: oklch(0.92 0.015 40);
+  --primary: oklch(0.92 0.015 40);
+  --primary-foreground: oklch(0.18 0.01 30);
+  --secondary: oklch(0.28 0.015 30);
+  --secondary-foreground: oklch(0.92 0.015 40);
+  --muted: oklch(0.32 0.015 30);
+  --muted-foreground: oklch(0.6 0.02 35);
+  --accent: oklch(0.55 0.08 15); /* muted plum */
+  --accent-foreground: oklch(0.92 0.015 40);
+  --destructive: oklch(0.5 0.15 25);
+  --destructive-foreground: oklch(0.92 0.015 40);
+  --border: oklch(0.32 0.015 30);
+  --input: oklch(0.32 0.015 30);
+  --ring: oklch(0.55 0.08 15);
+  --chart-1: oklch(0.488 0.243 264.376);
+  --chart-2: oklch(0.696 0.17 162.48);
+  --chart-3: oklch(0.769 0.188 70.08);
+  --chart-4: oklch(0.627 0.265 303.9);
+  --chart-5: oklch(0.645 0.246 16.439);
+  --sidebar: oklch(0.205 0 0);
+  --sidebar-foreground: oklch(0.985 0 0);
+  --sidebar-primary: oklch(0.488 0.243 264.376);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.269 0 0);
+  --sidebar-accent-foreground: oklch(0.985 0 0);
+  --sidebar-border: oklch(0.269 0 0);
+  --sidebar-ring: oklch(0.439 0 0);
+}
+
+@theme inline {
+  --font-sans: "Geist", "Geist Fallback";
+  --font-mono: "Geist Mono", "Geist Mono Fallback";
+  --font-serif: "Georgia", "Cambria", "Times New Roman", serif;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+/* Optimized subtle paper texture - lighter weight for better performance */
+.grain-texture {
+  position: relative;
+  background-image: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    oklch(0 0 0 / 0.008) 2px,
+    oklch(0 0 0 / 0.008) 4px
+  );
+}
+
+.dark .grain-texture {
+  background-image: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    oklch(1 0 0 / 0.006) 2px,
+    oklch(1 0 0 / 0.006) 4px
+  );
+}
+
+/* Simplified scroll behavior for better performance */
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Added smooth page entrance animation */
+@keyframes page-entrance {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+body {
+  animation: page-entrance 0.8s ease-out;
+}
+
+/* Enhanced cursor for better interaction feel */
+@media (pointer: fine) {
+  * {
+    cursor: default;
+  }
+
+  a,
+  button,
+  [role="button"] {
+    cursor: pointer;
+  }
+}
+
+/* Smooth scroll offset for better reading rhythm */
+html {
+  scroll-padding-top: 2rem;
+}
+
+/* Removed reading mode styles - feature removed */
+
+/* Optimized animations - simpler, faster, no opacity traps */
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up {
+  animation: fade-up 0.6s ease-out forwards;
+}
+
+/* Performance-optimized stagger delays using CSS custom properties */
+.delay-100 {
+  animation-delay: 0.1s;
+}
+
+.delay-200 {
+  animation-delay: 0.2s;
+}
+
+.delay-300 {
+  animation-delay: 0.3s;
+}
+
+.delay-400 {
+  animation-delay: 0.4s;
+}
+
+/* Enhanced typography with editorial details */
+.first-letter\:text-accent::first-letter {
+  color: oklch(var(--accent));
+}
+
+.first-letter\:text-\[1\.2em\]::first-letter {
+  font-size: 1.2em;
+}
+
+.first-letter\:text-\[1\.3em\]::first-letter {
+  font-size: 1.3em;
+}
+
+.first-letter\:text-\[1\.4em\]::first-letter {
+  font-size: 1.4em;
+}
+
+.first-letter\:font-bold::first-letter {
+  font-weight: 700;
+}
+
+/* Enhanced prose styling with better rhythm and elegant quotes */
+.prose p {
+  margin-bottom: 1.5em;
+}
+
+.prose blockquote {
+  font-style: italic;
+  position: relative;
+  padding-left: 2rem;
+  border-left: 3px solid oklch(var(--accent) / 0.4);
+}
+
+.prose blockquote::before {
+  content: "”";
+  position: absolute;
+  left: 0;
+  top: -0.25em;
+  font-size: 3em;
+  line-height: 1;
+  color: oklch(var(--accent) / 0.3);
+  font-family: Georgia, serif;
+}
+
+/* Subtle atmospheric enhancement - very low opacity gradient overlay */
+body::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: radial-gradient(circle at 30% 50%, oklch(var(--accent) / 0.03) 0%, transparent 50%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+body::after {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-image: repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 1px,
+      oklch(0 0 0 / 0.01) 1px,
+      oklch(0 0 0 / 0.01) 2px
+    ), repeating-linear-gradient(90deg, transparent, transparent 1px, oklch(0 0 0 / 0.01) 1px, oklch(0 0 0 / 0.01) 2px);
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.5;
+}
+
+.dark body::after {
+  background-image: repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 1px,
+      oklch(1 1 1 / 0.008) 1px,
+      oklch(1 1 1 / 0.008) 2px
+    ),
+    repeating-linear-gradient(90deg, transparent, transparent 1px, oklch(1 1 1 / 0.008) 1px, oklch(1 1 1 / 0.008) 2px);
+}
+
+/* Thin accent rules for editorial feel */
+.accent-rule {
+  height: 1px;
+  background: linear-gradient(to right, transparent, oklch(var(--accent) / 0.4), transparent);
+  margin: 2rem 0;
+}
